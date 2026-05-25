@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400&family=Inter:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg:              #E6EEF8;
+  --color-surface:         #E6EEF8;
+  --color-border:          rgba(255, 255, 255, 0.4);
+  --color-border-focus:    #C8E4F8;
+  --color-text-primary:    #2D3436;
+  --color-text-secondary:  #636E72;
+  --color-text-label:      #2D3436;
+  --color-accent:          #C8E4F8;
+  --color-accent-lilac:    #D1C4E9;
+  --color-accent-mint:     #C8E6C9;
+  --color-confirmed:       #34C88A;
+  --color-confirmed-bg:    #D8F4EC;
+  --color-denied:          #FF6880;
+  --color-denied-bg:       #FFF0F2;
+
+  --font-display:   'DM Sans', system-ui, sans-serif;
+  --font-ui:        'Inter', system-ui, sans-serif;
+
+  /* Spacing Scale */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+  --space-3xl:  96px;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* Neumorphism Shadows */
+  --neu-outer: 8px 8px 16px #D1D9E6, -8px -8px 16px #FFFFFF;
+  --neu-inner: inset 4px 4px 8px #D1D9E6, inset -4px -4px 8px #FFFFFF;
+  --neu-outer-sm: 4px 4px 8px #D1D9E6, -4px -4px 8px #FFFFFF;
+}
+
+:root {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.neu-card {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--neu-outer);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neu-card:hover {
+  box-shadow: 10px 10px 20px #D1D9E6, -10px -10px 20px #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.neu-card:active {
+  box-shadow: var(--neu-inner);
+  transform: translateY(0);
+}
+
+.neu-inset {
+  box-shadow: var(--neu-inner);
+}
+
+.text-name {
+  font-family: var(--font-display);
+  font-weight: 200;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tag-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
